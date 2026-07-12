@@ -229,6 +229,9 @@ class Pygmentize {
 			$command->environment( [
 				'SystemRoot' => getenv( 'SystemRoot' ),
 			] );
+		} else {
+			// Avoids Python's getpwuid() home lookup; must not be writable (user site-packages).
+			$command->environment( [ 'HOME' => '/nonexistent' ] );
 		}
 
 		return $command;
