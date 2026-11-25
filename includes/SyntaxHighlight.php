@@ -210,6 +210,22 @@ class SyntaxHighlight extends CodeHighlightProvider {
 	}
 
 	/**
+	 * Put HTML into a 'nowiki' strip marker, so that the parser does not
+	 * process it any further: no list processing (also known as doBlockLevels()),
+	 * and no LanguageConverter, so that markup such as -{}- is shown (T353090).
+	 *
+	 * @param Parser $parser
+	 * @param string $html
+	 * @return string Strip marker
+	 */
+	private static function addNoWikiMarker( Parser $parser, string $html ): string {
+		$marker = $parser::MARKER_PREFIX . '-syntaxhighlightinner-' .
+			sprintf( '%08X', $parser->mMarkerIndex++ ) . $parser::MARKER_SUFFIX;
+		$parser->getStripState()->addNoWiki( $marker, $html );
+		return $marker;
+	}
+
+	/**
 	 * @param string $code
 	 * @param bool $isInline
 	 * @return string HTML
@@ -435,17 +451,16 @@ class SyntaxHighlight extends CodeHighlightProvider {
 			// Enforce inlineness. Stray newlines may result in unexpected list and paragraph processing
 			// (also known as doBlockLevels()).
 			$output = str_replace( "\n", ' ', $output );
+			if ( $parser ) {
+				$output = self::addNoWikiMarker( $parser, $output );
+			}
 			$output = Html::rawElement( 'code', $htmlAttribs, $output );
 		} else {
 			$output = self::unwrap( $output );
 
 			if ( $parser ) {
-				// Use 'nowiki' strip marker to prevent list processing (also known as doBlockLevels()).
-				// However, leave the wrapping <div/> outside to prevent <p/>-wrapping.
-				$marker = $parser::MARKER_PREFIX . '-syntaxhighlightinner-' .
-					sprintf( '%08X', $parser->mMarkerIndex++ ) . $parser::MARKER_SUFFIX;
-				$parser->getStripState()->addNoWiki( $marker, $output );
-				$output = $marker;
+				// Leave the wrapping <div/> outside the marker to prevent <p/>-wrapping.
+				$output = self::addNoWikiMarker( $parser, $output );
 			}
 
 			$output = Html::rawElement( 'div', $htmlAttribs, $output );

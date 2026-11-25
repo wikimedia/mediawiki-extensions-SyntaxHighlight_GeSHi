@@ -148,6 +148,19 @@ Text <source lang="javascript" inline>var a;</source>.
 !! end
 
 !! test
+Inline code is not language converted (T353090)
+!! options
+language=zh variant=zh-hant
+!! wikitext
+<syntaxhighlight lang="doesnotexist" inline>-{}- -{zh-hans:a;zh-hant:b}-</syntaxhighlight>
+!! html/php
+<p><code class="mw-highlight mw-content-ltr" dir="ltr">-{}- -{zh-hans:a;zh-hant:b}-</code>
+</p>
+!! html/parsoid
+<p><code class="mw-highlight mw-content-ltr" dir="ltr" typeof="mw:Extension/syntaxhighlight" data-mw='{"name":"syntaxhighlight","attrs":{"lang":"doesnotexist","inline":""},"body":{"extsrc":"-{}- -{zh-hans:a;zh-hant:b}-"}}'>-{}- -{zh-hans:a;zh-hant:b}-</code></p>
+!! end
+
+!! test
 Enclose none (inline code)
 !! options
 parsoid={ "modes": ["wt2html","wt2wt"], "normalizePhp": true }
