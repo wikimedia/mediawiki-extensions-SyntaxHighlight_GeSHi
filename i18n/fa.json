@@ -5,6 +5,7 @@
 			"Ebraminio",
 			"Huji",
 			"Jeeputer",
+			"LProfo",
 			"Ladsgroup",
 			"McDutchie",
 			"Reza1615"
@@ -20,5 +21,6 @@
 	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-showlines": "نشان‌دادن شماره خطوط",
 	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-startingline": "شروع شماره از خط",
 	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-title": "بلاک کد",
-	"syntaxhighlight-error-unknown-language": "زبان ناشناخته «$1»"
+	"syntaxhighlight-error-unknown-language": "زبان ناشناخته «$1»",
+	"syntaxhighlight-button-copied": "کپی شد!"
 }
