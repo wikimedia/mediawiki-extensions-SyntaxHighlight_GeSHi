@@ -346,6 +346,13 @@ class SyntaxHighlight extends ExtensionTagHandler implements
 			$options['nowrap'] = 1;
 		}
 
+		// Pygments' raw token lexer writes token names into HTML attributes
+		// unescaped; don't let MIME/HTTP Content-Type dispatch select it.
+		if ( stripos( $code, 'x-pygments-tokens' ) !== false ) {
+			$status->value = self::plainCodeWrap( $code, $isInline );
+			return $status;
+		}
+
 		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
 		$error = null;
 		$output = $cache->getWithSetCallback(
