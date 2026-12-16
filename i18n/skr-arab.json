@@ -1,9 +1,13 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"syntaxhighlight-error-category-desc": "ورقے تے شامل کوڈ نمایاں کرݨ وچ غلطی تھئی۔",
+	"syntaxhighlight-enclose-category-desc": "ورقے تے نحو نمایاں کرݨ پراݨی enclose نحو ورتیندے۔",
+	"syntaxhighlight-source-category-desc": "ورقے تے نحو نمایاں کرݨ پراݨے source ٹیگ ورتیندے۔",
 	"syntaxhighlight-button-copy": "نقل کرو",
 	"syntaxhighlight-button-copied": "نقل تھی ڳئے!"
 }
