@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Anterdc99",
 			"GuoPC",
 			"Liuxinyu970226",
 			"Shinjiman",
@@ -24,7 +25,7 @@
 	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-title": "代码块",
 	"syntaxhighlight-error-pygments-invocation-failure": "调用Pygments失败",
 	"syntaxhighlight-error-unknown-language": "未知的语言“$1”",
-	"syntaxhighlight-error-exceeds-size-limit": "$1{{PLURAL:$1|字节}}代码大小超过了最大值$2{{PLURAL:$2|字节}}",
+	"syntaxhighlight-error-exceeds-size-limit": "代码大小$1{{PLURAL:$1|字节}}超过了允许的最大值$2{{PLURAL:$2|字节}}",
 	"syntaxhighlight-button-copy": "复制",
 	"syntaxhighlight-button-copied": "已复制！"
 }
