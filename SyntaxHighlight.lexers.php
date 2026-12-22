@@ -144,6 +144,7 @@ return [
 	'common-lisp' => true,
 	'componentpascal' => true,
 	'console' => true,
+	'containerfile' => true,
 	'control' => true,
 	'coq' => true,
 	'cp' => true,
