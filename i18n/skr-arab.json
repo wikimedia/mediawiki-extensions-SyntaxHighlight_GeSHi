@@ -1,9 +1,26 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"syntaxhighlight-desc": "[http://pygments.org/ Pygments - Python syntax highlighter] ورت کے <code>&lt;syntaxhighlight&gt;</code> نال نحو نمایاں کرݨ ݙیندا ہے",
+	"syntaxhighlight-error-category": "نحو نمایاں کرݨ غلطیاں آلے صفحے",
+	"syntaxhighlight-error-category-desc": "ورقے تے شامل کوڈ نمایاں کرݨ وچ غلطی تھئی۔",
+	"syntaxhighlight-enclose-category": "پراݨے enclose خاصیتاں ورتݨ آلے صفحے",
+	"syntaxhighlight-enclose-category-desc": "ورقے تے نحو نمایاں کرݨ پراݨی enclose نحو ورتیندے۔",
+	"syntaxhighlight-source-category": "پراݨے source ٹیگ ورتݨ آلے صفحے",
+	"syntaxhighlight-source-category-desc": "ورقے تے نحو نمایاں کرݨ پراݨے source ٹیگ ورتیندے۔",
+	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-code": "کوڈ",
+	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-language": "زبان",
+	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-none": "(کوئی کائنی)",
+	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-showlines": "سطر نمبر ݙکھاؤ",
+	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-startingline": "شروع سطر نمبر",
+	"syntaxhighlight-visualeditor-mwsyntaxhighlightinspector-title": "کوڈ بلاک",
+	"syntaxhighlight-error-pygments-invocation-failure": "Pygments سݙݨ ناکام تھی ڳیا",
+	"syntaxhighlight-error-unknown-language": "نامعلوم زبان \"$1\"",
+	"syntaxhighlight-error-exceeds-size-limit": "کوڈ سائز $1 {{PLURAL:$1|بائٹ|بائٹس}} اجازت یافتہ ودھ توں ودھ $2 {{PLURAL:$2|بائٹ|بائٹس}} توں ودھ اے",
 	"syntaxhighlight-button-copy": "نقل کرو",
 	"syntaxhighlight-button-copied": "نقل تھی ڳئے!"
 }
