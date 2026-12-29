@@ -340,19 +340,21 @@ class SyntaxHighlight extends CodeHighlightProvider {
 		}
 
 		$error = null;
-		$output = $this->cache->getWithSetCallback(
-			$this->cache->makeGlobalKey( 'highlight', self::makeCacheKeyHash( $code, $lexer, $options ) ),
-			$this->cache::TTL_MONTH,
-			function ( $oldValue, &$ttl ) use ( $code, $lexer, $options, &$error ) {
-				try {
-					return $this->pygmentize->highlight( $lexer, $code, $options );
-				} catch ( PygmentsException $e ) {
-					$ttl = WANObjectCache::TTL_UNCACHEABLE;
-					$error = $e->getMessage();
-					return null;
-				}
+		$callback = function ( $oldValue, &$ttl ) use ( $code, $lexer, $options, &$error ) {
+			try {
+				return $this->pygmentize->highlight( $lexer, $code, $options );
+			} catch ( PygmentsException $e ) {
+				$ttl = WANObjectCache::TTL_UNCACHEABLE;
+				$error = $e->getMessage();
+				return null;
 			}
-		);
+		};
+
+		$output = $this->cache->buildGetWithSetCallback()
+			->globalKey( 'highlight', self::makeCacheKeyHash( $code, $lexer, $options ) )
+			->keepForAMonth()
+			->callback( $callback )
+			->fetch();
 
 		if ( $error !== null || $output === null ) {
 			$status->warning( 'syntaxhighlight-error-pygments-invocation-failure' );
